@@ -1,7 +1,7 @@
 # sorted alphabetically (files from the same directory next to each other)
 
 -rw-r--r--    3.1K ./.agents/skills/docker-coding-style/SKILL.md
--rw-r--r--    1.3K ./README.md
+-rw-r--r--    1.4K ./README.md
 -rw-r--r--    9.5K ./bash/hardlink/SKILL.md
 -rw-r--r--   33.3K ./bash/hardlink/hardlink.js
 -rw-r--r--   60.1K ./bash/hardlink/hardlink.sh
@@ -35,5 +35,5 @@
 -rw-r--r--    3.1K ./skills/docker-coding-style/SKILL.md
 -rw-r--r--    2.9K ./skills/modal/assets/Modal.css
 -rw-r--r--    2.6K ./skills/coding-style/SKILL.md
--rw-r--r--    1.3K ./README.md
+-rw-r--r--    1.4K ./README.md
 -rw-r--r--    831B ./skills/bash-tests/SKILL.md
