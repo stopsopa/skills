@@ -11,7 +11,6 @@
 npm install -g skills
 
 npx skills add https://github.com/stopsopa/skills/tree/main/bash/hardlink -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/page -a claude-code universal -y
 npx skills add stopsopa/skills -s bash-scripting -a claude-code universal -y
 npx skills add stopsopa/skills -s bash-tests -a claude-code universal -y
 npx skills add stopsopa/skills -s coding-style -a claude-code universal -y
