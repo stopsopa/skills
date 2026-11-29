@@ -3,6 +3,7 @@
 - [RAW this file](https://raw.githubusercontent.com/stopsopa/skills/refs/heads/main/README.md)
 - [ls -la - report](https://github.com/stopsopa/skills/blob/main/ls.txt)
 - [edit template](https://github.com/stopsopa/stopsopa.github.io/blob/master/.github/skills-release.README.md)
+- [pipeline](https://github.com/stopsopa/stopsopa.github.io/actions)
 
 # all skills present
 
@@ -17,7 +18,6 @@ npx skills add stopsopa/skills -s coding-style -a claude-code universal -y
 npx skills add stopsopa/skills -s docker-coding-style -a claude-code universal -y
 npx skills add stopsopa/skills -s grug -a claude-code universal -y
 npx skills add stopsopa/skills -s modal -a claude-code universal -y
-npx skills add stopsopa/skills -s page -a claude-code universal -y
 npx skills add stopsopa/skills -s popover-api -a claude-code universal -y
 npx skills add stopsopa/skills -s preprocessor -a claude-code universal -y
 

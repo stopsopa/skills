@@ -1,7 +1,6 @@
 # sorted alphabetically (files from the same directory next to each other)
 
 -rw-r--r--    3.1K ./.agents/skills/docker-coding-style/SKILL.md
--rw-r--r--    6.6K ./.agents/skills/page/SKILL.md
 -rw-r--r--    1.3K ./README.md
 -rw-r--r--    9.5K ./bash/hardlink/SKILL.md
 -rw-r--r--   33.3K ./bash/hardlink/hardlink.js
@@ -27,7 +26,6 @@
 -rw-r--r--   10.9K ./skills/modal/SKILL.md
 -rw-r--r--    9.7K ./skills/popover-api/SKILL.md
 -rw-r--r--    9.5K ./bash/hardlink/SKILL.md
--rw-r--r--    6.6K ./.agents/skills/page/SKILL.md
 -rw-r--r--    5.4K ./skills/bash-scripting/SKILL.md
 -rw-r--r--    4.9K ./skills/preprocessor/SKILL.md
 -rw-r--r--    4.7K ./skills/popover-api/assets/popover.css
