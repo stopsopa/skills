@@ -1,20 +1,43 @@
-./.claude/skills/page/SKILL.md
-./README.md
-./bash/hardlink/SKILL.md
-./bash/hardlink/hardlink.js
-./bash/hardlink/hardlink.sh
-./bash/hardlink/hardlink.ts
-./ls.txt
-./page/SKILL.md
-./skills/bash-scripting/SKILL.md
-./skills/bash-tests/SKILL.md
-./skills/coding-style/SKILL.md
-./skills/docker-coding-style/SKILL.md
-./skills/grug/SKILL.md
-./skills/modal/SKILL.md
-./skills/modal/assets/Modal.css
-./skills/modal/assets/Modal.tsx
-./skills/page/SKILL.md
-./skills/popover-api/SKILL.md
-./skills/popover-api/assets/popover.css
-./skills/preprocessor/SKILL.md
+# sorted alphabetically (files from the same directory next to each other)
+
+-rw-r--r--    1.0K ./.claude/skills/page/SKILL.md
+-rw-r--r--    1.2K ./README.md
+-rw-r--r--    9.5K ./bash/hardlink/SKILL.md
+-rw-r--r--   33.3K ./bash/hardlink/hardlink.js
+-rw-r--r--   60.1K ./bash/hardlink/hardlink.sh
+-rw-r--r--   51.2K ./bash/hardlink/hardlink.ts
+-rw-r--r--    1.0K ./page/SKILL.md
+-rw-r--r--    5.4K ./skills/bash-scripting/SKILL.md
+-rw-r--r--    831B ./skills/bash-tests/SKILL.md
+-rw-r--r--    2.6K ./skills/coding-style/SKILL.md
+-rw-r--r--    3.1K ./skills/docker-coding-style/SKILL.md
+-rw-r--r--    4.5K ./skills/grug/SKILL.md
+-rw-r--r--   10.9K ./skills/modal/SKILL.md
+-rw-r--r--    2.9K ./skills/modal/assets/Modal.css
+-rw-r--r--    4.1K ./skills/modal/assets/Modal.tsx
+-rw-r--r--    6.6K ./skills/page/SKILL.md
+-rw-r--r--    9.7K ./skills/popover-api/SKILL.md
+-rw-r--r--    4.7K ./skills/popover-api/assets/popover.css
+-rw-r--r--    4.9K ./skills/preprocessor/SKILL.md
+
+# sorted by size (biggest first)
+
+-rw-r--r--   60.1K ./bash/hardlink/hardlink.sh
+-rw-r--r--   51.2K ./bash/hardlink/hardlink.ts
+-rw-r--r--   33.3K ./bash/hardlink/hardlink.js
+-rw-r--r--   10.9K ./skills/modal/SKILL.md
+-rw-r--r--    9.7K ./skills/popover-api/SKILL.md
+-rw-r--r--    9.5K ./bash/hardlink/SKILL.md
+-rw-r--r--    6.6K ./skills/page/SKILL.md
+-rw-r--r--    5.4K ./skills/bash-scripting/SKILL.md
+-rw-r--r--    4.9K ./skills/preprocessor/SKILL.md
+-rw-r--r--    4.7K ./skills/popover-api/assets/popover.css
+-rw-r--r--    4.5K ./skills/grug/SKILL.md
+-rw-r--r--    4.1K ./skills/modal/assets/Modal.tsx
+-rw-r--r--    3.1K ./skills/docker-coding-style/SKILL.md
+-rw-r--r--    2.9K ./skills/modal/assets/Modal.css
+-rw-r--r--    2.6K ./skills/coding-style/SKILL.md
+-rw-r--r--    1.2K ./README.md
+-rw-r--r--    1.0K ./.claude/skills/page/SKILL.md
+-rw-r--r--    1.0K ./page/SKILL.md
+-rw-r--r--    831B ./skills/bash-tests/SKILL.md
