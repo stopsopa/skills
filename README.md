@@ -1,3 +1,10 @@
+# TLDR
+
+- https://raw.githubusercontent.com/stopsopa/skills/refs/heads/main/README.md
+- https://github.com/stopsopa/skills/blob/main/README.md
+- [ls -la - report](https://github.com/stopsopa/skills/edit/main/README.md)
+- https://github.com/stopsopa/stopsopa.github.io/blob/master/.github/skills-release.README.md
+
 # all skills present
 
 ```sh
@@ -21,10 +28,6 @@ npx skills add stopsopa/skills -s preprocessor -a claude-code universal -y
   npx skills remove find-skills -y -g
 
 ```
-
-# list of files in this repo
-
-[ls -la - report](https://github.com/stopsopa/skills/edit/main/README.md)
 
 # dev note
 
