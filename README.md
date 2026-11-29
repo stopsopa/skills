@@ -30,16 +30,16 @@ npx skills add stopsopa/skills -s preprocessor -a claude-code universal -y
 
 # paths
 
-- [.agents/skills/docker-coding-style](https://github.com/stopsopa/stopsopa.github.io/tree/master/.agents/skills/docker-coding-style)
-- [bash/hardlink](https://github.com/stopsopa/stopsopa.github.io/tree/master/bash/hardlink)
-- [skills/bash-scripting](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/bash-scripting)
-- [skills/bash-tests](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/bash-tests)
-- [skills/coding-style](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/coding-style)
-- [skills/docker-coding-style](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/docker-coding-style)
-- [skills/grug](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/grug)
-- [skills/modal](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/modal)
-- [skills/popover-api](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/popover-api)
-- [skills/preprocessor](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/preprocessor)
+- [\[docker-coding-style\]&nbsp;&nbsp;-&nbsp;&nbsp;.agents/skills/docker-coding-style](https://github.com/stopsopa/stopsopa.github.io/tree/master/.agents/skills/docker-coding-style)
+- [\[hardlink\]&nbsp;&nbsp;-&nbsp;&nbsp;bash/hardlink](https://github.com/stopsopa/stopsopa.github.io/tree/master/bash/hardlink)
+- [\[bash-scripting\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/bash-scripting](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/bash-scripting)
+- [\[bash-tests\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/bash-tests](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/bash-tests)
+- [\[coding-style\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/coding-style](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/coding-style)
+- [\[docker-coding-style\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/docker-coding-style](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/docker-coding-style)
+- [\[grug\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/grug](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/grug)
+- [\[modal\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/modal](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/modal)
+- [\[popover-api\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/popover-api](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/popover-api)
+- [\[preprocessor\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/preprocessor](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/preprocessor)
 
 # dev note
 
