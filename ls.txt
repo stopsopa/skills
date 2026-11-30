@@ -2,12 +2,14 @@
 
 -rw-r--r--    3.1K ./.agents/skills/docker-coding-style/SKILL.md
 -rw-r--r--    2.8K ./README.md
--rw-r--r--    9.5K ./bash/hardlink/SKILL.md
--rw-r--r--   33.3K ./bash/hardlink/hardlink.js
--rw-r--r--   60.1K ./bash/hardlink/hardlink.sh
--rw-r--r--   51.2K ./bash/hardlink/hardlink.ts
+-rw-r--r--    979B ./bash/hardlink/ABOUT.md
+-rw-r--r--    9.8K ./bash/hardlink/SKILL.md
+-rw-r--r--   32.9K ./bash/hardlink/hardlink.js
+-rw-r--r--   59.6K ./bash/hardlink/hardlink.sh
+-rw-r--r--   50.8K ./bash/hardlink/hardlink.ts
 -rw-r--r--    5.4K ./skills/bash-scripting/SKILL.md
--rw-r--r--    909B ./skills/bash-tests/SKILL.md
+-rw-r--r--    7.7K ./skills/bash-tests/SKILL.md
+-rw-r--r--    6.8K ./skills/bash-tests/test.sh
 -rw-r--r--    2.6K ./skills/coding-style/SKILL.md
 -rw-r--r--    3.1K ./skills/docker-coding-style/SKILL.md
 -rw-r--r--    4.5K ./skills/grug/SKILL.md
@@ -20,12 +22,14 @@
 
 # sorted by size (biggest first)
 
--rw-r--r--   60.1K ./bash/hardlink/hardlink.sh
--rw-r--r--   51.2K ./bash/hardlink/hardlink.ts
--rw-r--r--   33.3K ./bash/hardlink/hardlink.js
+-rw-r--r--   59.6K ./bash/hardlink/hardlink.sh
+-rw-r--r--   50.8K ./bash/hardlink/hardlink.ts
+-rw-r--r--   32.9K ./bash/hardlink/hardlink.js
 -rw-r--r--   10.9K ./skills/modal/SKILL.md
+-rw-r--r--    9.8K ./bash/hardlink/SKILL.md
 -rw-r--r--    9.7K ./skills/popover-api/SKILL.md
--rw-r--r--    9.5K ./bash/hardlink/SKILL.md
+-rw-r--r--    7.7K ./skills/bash-tests/SKILL.md
+-rw-r--r--    6.8K ./skills/bash-tests/test.sh
 -rw-r--r--    5.4K ./skills/bash-scripting/SKILL.md
 -rw-r--r--    4.9K ./skills/preprocessor/SKILL.md
 -rw-r--r--    4.7K ./skills/popover-api/assets/popover.css
@@ -36,4 +40,4 @@
 -rw-r--r--    2.9K ./skills/modal/assets/Modal.css
 -rw-r--r--    2.8K ./README.md
 -rw-r--r--    2.6K ./skills/coding-style/SKILL.md
--rw-r--r--    909B ./skills/bash-tests/SKILL.md
+-rw-r--r--    979B ./bash/hardlink/ABOUT.md
