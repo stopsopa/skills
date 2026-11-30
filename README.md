@@ -21,6 +21,7 @@ npx skills add stopsopa/skills -s grug -a claude-code universal -y
 npx skills add stopsopa/skills -s modal -a claude-code universal -y
 npx skills add stopsopa/skills -s popover-api -a claude-code universal -y
 npx skills add stopsopa/skills -s preprocessor -a claude-code universal -y
+npx skills add stopsopa/skills -s prettier -a claude-code universal -y
 
 # remove
   npx skills remove PARTICULAR_SKILL -y
@@ -40,6 +41,7 @@ npx skills add stopsopa/skills -s preprocessor -a claude-code universal -y
 - [\[modal\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/modal](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/modal)
 - [\[popover-api\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/popover-api](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/popover-api)
 - [\[preprocessor\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/preprocessor](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/preprocessor)
+- [\[prettier\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/prettier](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/prettier)
 
 # dev note
 
