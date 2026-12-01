@@ -20,7 +20,6 @@ npx skills add stopsopa/skills -s docker-coding-style -a claude-code universal -
 npx skills add stopsopa/skills -s grug -a claude-code universal -y
 npx skills add stopsopa/skills -s modal -a claude-code universal -y
 npx skills add stopsopa/skills -s popover-api -a claude-code universal -y
-npx skills add stopsopa/skills -s preprocessor -a claude-code universal -y
 npx skills add stopsopa/skills -s prettier -a claude-code universal -y
 
 # remove
@@ -31,7 +30,6 @@ npx skills add stopsopa/skills -s prettier -a claude-code universal -y
 
 # paths
 
-- [\[docker-coding-style\]&nbsp;&nbsp;-&nbsp;&nbsp;.agents/skills/docker-coding-style](https://github.com/stopsopa/stopsopa.github.io/tree/master/.agents/skills/docker-coding-style)
 - [\[hardlink\]&nbsp;&nbsp;-&nbsp;&nbsp;bash/hardlink](https://github.com/stopsopa/stopsopa.github.io/tree/master/bash/hardlink)
 - [\[bash-scripting\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/bash-scripting](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/bash-scripting)
 - [\[bash-tests\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/bash-tests](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/bash-tests)
@@ -40,7 +38,6 @@ npx skills add stopsopa/skills -s prettier -a claude-code universal -y
 - [\[grug\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/grug](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/grug)
 - [\[modal\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/modal](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/modal)
 - [\[popover-api\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/popover-api](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/popover-api)
-- [\[preprocessor\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/preprocessor](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/preprocessor)
 - [\[prettier\]&nbsp;&nbsp;-&nbsp;&nbsp;skills/prettier](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills/prettier)
 
 # dev note
