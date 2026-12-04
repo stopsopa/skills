@@ -23,7 +23,9 @@ npx skills add stopsopa/skills -s popover-api -a claude-code universal -y
 npx skills add stopsopa/skills -s prettier -a claude-code universal -y
 npx skills add stopsopa/skills -s textarea-resize -a claude-code universal -y
 
+
     npx skills add stopsopa/skills --all -a claude-code universal
+        npx skills add stopsopa/skills --list
 
     npx skills add stopsopa/gcp-css -a claude-code universal -y -g
     npx skills add stopsopa/tabs -a claude-code universal -y -g
