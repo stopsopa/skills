@@ -23,11 +23,38 @@ npx skills add stopsopa/skills -s popover-api -a claude-code universal -y
 npx skills add stopsopa/skills -s prettier -a claude-code universal -y
 npx skills add stopsopa/skills -s textarea-resize -a claude-code universal -y
 
+    npx skills add stopsopa/skills --all -a claude-code universal
+
+    npx skills add stopsopa/gcp-css -a claude-code universal -y -g
+    npx skills add stopsopa/tabs -a claude-code universal -y -g
+    npx skills add stopsopa/ace-editor-webcomponent -a claude-code universal -y -g
+    npx skills add stopsopa/xx -a claude-code universal -y -g
+    npx skills add stopsopa/envprocessor -a claude-code universal -y -g
+    npx skills add stopsopa/alert-webcomponent -a claude-code universal -y -g
+    npx skills add stopsopa/monaco-editor-webcomponent -a claude-code universal -y -g
+    npx skills add stopsopa/gits -a claude-code universal -y -g
+    npx skills add stopsopa/queryParams -a claude-code universal -y -g
+
 # remove
   npx skills remove PARTICULAR_SKILL -y
   npx skills remove PARTICULAR_SKILL -y -g
 
+
 ```
+
+- https://github.com/stopsopa/skills#all-skills-present
+
+---
+
+- https://github.com/stopsopa/xx/tree/main/xx
+- https://github.com/stopsopa/gcp-css/tree/main/gcp-css
+- https://github.com/stopsopa/tabs/tree/master/skills/vanilla-tabs
+- https://github.com/stopsopa/ace-editor-webcomponent/tree/main/ace-editor-web-component
+- https://github.com/stopsopa/envprocessor/tree/main/.agents/skills/envprocessor
+- https://github.com/stopsopa/alert-webcomponent/tree/main/.agents/skills/alert-webcomponent
+- https://github.com/stopsopa/monaco-editor-webcomponent
+- https://github.com/stopsopa/gits
+- https://stopsopa.github.io/queryParams
 
 # paths
 
