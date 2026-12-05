@@ -1,6 +1,6 @@
 # sorted alphabetically (files from the same directory next to each other)
 
--rw-r--r--    1.4K ./.github/workflows/pages.yml
+-rw-r--r--    1.8K ./.github/workflows/pages.yml
 -rw-r--r--    954B ./README.md
 -rw-r--r--    979B ./_bash/hardlink/ABOUT.md
 -rw-r--r--    9.8K ./_bash/hardlink/SKILL.md
@@ -46,7 +46,7 @@
 -rw-r--r--    3.1K ./_skills_search_other_too/docker-coding-style/SKILL.md
 -rw-r--r--    2.9K ./_skills_search_other_too/modal/assets/Modal.css
 -rw-r--r--    2.6K ./_skills_search_other_too/coding-style/SKILL.md
--rw-r--r--    1.4K ./.github/workflows/pages.yml
+-rw-r--r--    1.8K ./.github/workflows/pages.yml
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.ts
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.js
 -rw-r--r--    979B ./_bash/hardlink/ABOUT.md
