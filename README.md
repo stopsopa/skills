@@ -19,7 +19,6 @@ npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_
 npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/docker-coding-style -a claude-code universal -y
 npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/grug -a claude-code universal -y
 npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/modal -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/popover-api -a claude-code universal -y
 npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/prettier -a claude-code universal -y
 npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/textarea-resize -a claude-code universal -y
 
@@ -36,6 +35,7 @@ npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_
     npx skills add stopsopa/monaco-editor-webcomponent -a claude-code universal -y -g
     npx skills add stopsopa/gits -a claude-code universal -y -g
     npx skills add stopsopa/queryParams -a claude-code universal -y -g
+    npx skills add stopsopa/popover -a claude-code universal -y -g
 
 # remove
   npx skills remove PARTICULAR_SKILL -y
@@ -67,7 +67,6 @@ npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_
 - [\[docker-coding-style\]&nbsp;&nbsp;-&nbsp;&nbsp;skills_search_other_too/docker-coding-style](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/docker-coding-style)
 - [\[grug\]&nbsp;&nbsp;-&nbsp;&nbsp;skills_search_other_too/grug](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/grug)
 - [\[modal\]&nbsp;&nbsp;-&nbsp;&nbsp;skills_search_other_too/modal](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/modal)
-- [\[popover-api\]&nbsp;&nbsp;-&nbsp;&nbsp;skills_search_other_too/popover-api](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/popover-api)
 - [\[prettier\]&nbsp;&nbsp;-&nbsp;&nbsp;skills_search_other_too/prettier](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/prettier)
 - [\[textarea-resize\]&nbsp;&nbsp;-&nbsp;&nbsp;skills_search_other_too/textarea-resize](https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/textarea-resize)
 
