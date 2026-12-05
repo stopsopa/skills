@@ -1,0 +1,71 @@
+{
+  "repo": "stopsopa/skills",
+  "branch": "main",
+  "install": [
+    "npx skills add stopsopa/skills -s bash-scripting -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s bash-tests -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s coding-style -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s docker-coding-style -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s grug -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s hardlink -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s modal -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s prettier -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s textarea-resize -a claude-code universal -y"
+  ],
+  "skills": [
+    {
+      "name": "hardlink",
+      "dir": "_bash/hardlink",
+      "sourceDir": "bash/hardlink",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/bash/hardlink"
+    },
+    {
+      "name": "bash-scripting",
+      "dir": "_skills_search_other_too/bash-scripting",
+      "sourceDir": "skills_search_other_too/bash-scripting",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/bash-scripting"
+    },
+    {
+      "name": "bash-tests",
+      "dir": "_skills_search_other_too/bash-tests",
+      "sourceDir": "skills_search_other_too/bash-tests",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/bash-tests"
+    },
+    {
+      "name": "coding-style",
+      "dir": "_skills_search_other_too/coding-style",
+      "sourceDir": "skills_search_other_too/coding-style",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/coding-style"
+    },
+    {
+      "name": "docker-coding-style",
+      "dir": "_skills_search_other_too/docker-coding-style",
+      "sourceDir": "skills_search_other_too/docker-coding-style",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/docker-coding-style"
+    },
+    {
+      "name": "grug",
+      "dir": "_skills_search_other_too/grug",
+      "sourceDir": "skills_search_other_too/grug",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/grug"
+    },
+    {
+      "name": "modal",
+      "dir": "_skills_search_other_too/modal",
+      "sourceDir": "skills_search_other_too/modal",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/modal"
+    },
+    {
+      "name": "prettier",
+      "dir": "_skills_search_other_too/prettier",
+      "sourceDir": "skills_search_other_too/prettier",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/prettier"
+    },
+    {
+      "name": "textarea-resize",
+      "dir": "_skills_search_other_too/textarea-resize",
+      "sourceDir": "skills_search_other_too/textarea-resize",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/textarea-resize"
+    }
+  ]
+}
