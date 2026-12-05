@@ -11,18 +11,16 @@
 ```sh
 
 npm install -g skills
-npx skills add . --list
-  # test local repository if it is able to find SKILL.md (not always can)
 
-npx skills add https://github.com/stopsopa/skills/tree/main/bash/hardlink -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/bash-scripting -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/bash-tests -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/coding-style -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/docker-coding-style -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/grug -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/modal -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/prettier -a claude-code universal -y
-npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/textarea-resize -a claude-code universal -y
+npx skills add stopsopa/skills -s bash-scripting -a claude-code universal -y
+npx skills add stopsopa/skills -s bash-tests -a claude-code universal -y
+npx skills add stopsopa/skills -s coding-style -a claude-code universal -y
+npx skills add stopsopa/skills -s docker-coding-style -a claude-code universal -y
+npx skills add stopsopa/skills -s grug -a claude-code universal -y
+npx skills add stopsopa/skills -s hardlink -a claude-code universal -y
+npx skills add stopsopa/skills -s modal -a claude-code universal -y
+npx skills add stopsopa/skills -s prettier -a claude-code universal -y
+npx skills add stopsopa/skills -s textarea-resize -a claude-code universal -y
 
 
     npx skills add stopsopa/skills --all -a claude-code universal
