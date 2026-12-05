@@ -22,7 +22,7 @@
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.ts
 -rw-r--r--    5.0K ./_skills_search_other_too/textarea-resize/textareaResize.js
 -rw-r--r--    5.8K ./_skills_search_other_too/textarea-resize/textareaResize.ts
--rw-r--r--    9.6K ./index.html
+-rw-r--r--   11.5K ./index.html
 -rw-r--r--    3.1K ./skills.json
 
 # sorted by size (biggest first)
@@ -30,9 +30,9 @@
 -rw-r--r--   59.6K ./_bash/hardlink/hardlink.sh
 -rw-r--r--   50.8K ./_bash/hardlink/hardlink.ts
 -rw-r--r--   32.9K ./_bash/hardlink/hardlink.js
+-rw-r--r--   11.5K ./index.html
 -rw-r--r--   10.9K ./_skills_search_other_too/modal/SKILL.md
 -rw-r--r--    9.8K ./_bash/hardlink/SKILL.md
--rw-r--r--    9.6K ./index.html
 -rw-r--r--    8.7K ./_skills_search_other_too/bash-tests/SKILL.md
 -rw-r--r--    6.8K ./_skills_search_other_too/bash-tests/test.sh
 -rw-r--r--    6.0K ./_skills_search_other_too/prettier/SKILL.md
