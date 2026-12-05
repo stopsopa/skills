@@ -130,7 +130,7 @@
         <li>
           ✏️
           <a
-            href="https://github.com/stopsopa/stopsopa.github.io/blob/master/.github/skills-release/index.html"
+            href="https://github.com/stopsopa/stopsopa.github.io/edit/master/.github/skills-release/index.html"
             data-testid="link-edit-page"
             >edit this page</a
           >
@@ -175,7 +175,6 @@
         npm install -g skills
 
         [here]
-
 
             npx skills add stopsopa/skills --all -a claude-code universal
                 npx skills add stopsopa/skills --list
@@ -246,11 +245,38 @@
       const error = document.getElementById("error");
       const links = document.getElementById("links");
 
-      // template with [here], without first empty line and trailing whitespace
-      const template = document.getElementById("commands-template").textContent.replace(/^\n/, "").trimEnd() + "\n";
+      /**
+       * Removes indentation common to all non empty lines.
+       * Needed because prettier (build of stopsopa.github.io) indents content of <script type="text/plain">
+       * to the level of the html around it - without it [here] lines would be the only ones without that padding.
+       */
+      function dedent(text) {
+        const lines = text.split("\n");
+        const indents = lines.filter((line) => line.trim()).map((line) => line.match(/^[ \t]*/)[0].length);
+        const common = Math.min(...indents);
+        return lines.map((line) => line.slice(common)).join("\n");
+      }
+
+      // template with [here], dedented, without first empty line and trailing whitespace
+      const template =
+        dedent(document.getElementById("commands-template").textContent.replace(/^\n/, "")).trimEnd() + "\n";
 
       // content of the editor without "-g" handling, [here] replaced when skills.json is loaded
-      let base = template.replace("[here]", "# loading skills.json ...");
+      let base = fill("# loading skills.json ...");
+
+      /**
+       * Replaces [here] in the template with given (multiline) text.
+       * Every line of the text gets the indentation [here] has in the template - otherwise only the first
+       * line would inherit it (padding on the left of the first "npx skills add ..." only).
+       */
+      function fill(text) {
+        return template.replace(/^([ \t]*)\[here\]/m, (_, indent) =>
+          text
+            .split("\n")
+            .map((line) => indent + line)
+            .join("\n")
+        );
+      }
 
       /**
        * Adds (global = true) or removes (global = false) standalone "-g" to every "npx skills add ..." line.
@@ -310,11 +336,11 @@
 
         const data = await res.json();
 
-        base = template.replace("[here]", data.install.join("\n"));
+        base = fill(data.install.join("\n"));
 
         renderLinks(data);
       } catch (e) {
-        base = template.replace("[here]", "# failed to load skills.json");
+        base = fill("# failed to load skills.json");
 
         error.textContent = `Failed to load skills.json: ${e.message}`;
       }

@@ -5,11 +5,13 @@
     "npx skills add stopsopa/skills -s bash-scripting -a claude-code universal -y",
     "npx skills add stopsopa/skills -s bash-tests -a claude-code universal -y",
     "npx skills add stopsopa/skills -s coding-style -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s context-logger -a claude-code universal -y",
     "npx skills add stopsopa/skills -s docker-coding-style -a claude-code universal -y",
     "npx skills add stopsopa/skills -s grug -a claude-code universal -y",
     "npx skills add stopsopa/skills -s hardlink -a claude-code universal -y",
     "npx skills add stopsopa/skills -s modal -a claude-code universal -y",
     "npx skills add stopsopa/skills -s prettier -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s skill-builder -a claude-code universal -y",
     "npx skills add stopsopa/skills -s textarea-resize -a claude-code universal -y"
   ],
   "skills": [
@@ -38,6 +40,12 @@
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/coding-style"
     },
     {
+      "name": "context-logger",
+      "dir": "_skills_search_other_too/context-logger",
+      "sourceDir": "skills_search_other_too/context-logger",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/context-logger"
+    },
+    {
       "name": "docker-coding-style",
       "dir": "_skills_search_other_too/docker-coding-style",
       "sourceDir": "skills_search_other_too/docker-coding-style",
@@ -60,6 +68,12 @@
       "dir": "_skills_search_other_too/prettier",
       "sourceDir": "skills_search_other_too/prettier",
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/prettier"
+    },
+    {
+      "name": "skill-builder",
+      "dir": "_skills_search_other_too/skill-builder",
+      "sourceDir": "skills_search_other_too/skill-builder",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/skill-builder"
     },
     {
       "name": "textarea-resize",
