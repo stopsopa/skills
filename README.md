@@ -11,6 +11,8 @@
 ```sh
 
 npm install -g skills
+npx skills add . --list
+  # test local repository if it is able to find SKILL.md (not always can)
 
 npx skills add https://github.com/stopsopa/skills/tree/main/bash/hardlink -a claude-code universal -y
 npx skills add https://github.com/stopsopa/skills/tree/main/skills_search_other_too/bash-scripting -a claude-code universal -y
