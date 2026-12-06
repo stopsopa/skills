@@ -66,6 +66,8 @@ Usage:
   NODE_OPTIONS= node bash/hardlink/hardlink.ts ./config.md --pwd /custom/base/dir
   NODE_OPTIONS= node bash/hardlink/hardlink.ts ./config.md --gitignore ./path/to/.gitignore
   NODE_OPTIONS= node bash/hardlink/hardlink.ts ./config.md --unlink
+  NODE_OPTIONS= node bash/hardlink/hardlink.ts ./config.md --aggressive
+  NODE_OPTIONS= node bash/hardlink/hardlink.ts ./config.md --delete
   NODE_OPTIONS= node bash/hardlink/hardlink.ts --template                      # creates ./${DEFAULT_TEMPLATE_PATH} with example config
   NODE_OPTIONS= node bash/hardlink/hardlink.ts --template path/to/config.md    # creates example config under given path
 
@@ -129,6 +131,11 @@ Options:
   --gitignore <path>        Path to .gitignore to ensure every path B is ignored (also --gitignore=<path>)
   --unlink                  Turn file B of every hardlinked pair (->) back into independent copy of file A
                             (symlink pairs are skipped, cannot be used with --gitignore)
+  --aggressive              Link like without it, but path B which is in the way is REPLACED instead of being
+                            reported as an error: path A always wins, what was under path B is lost.
+                            See "Aggressive (--aggressive)" below. Cannot be used with --unlink nor --delete.
+  --delete                  Remove path B of every pair (file or symlink), nothing is linked.
+                            See "Delete (--delete)" below. Cannot be used with --unlink, --aggressive nor --gitignore.
   --template [path]         Create example config under [path] (also --template=<path>) and exit.
                             Default path: ./${DEFAULT_TEMPLATE_PATH} (in current working directory).
                             Missing parent directories are created. Fails if the path already exists.
@@ -160,6 +167,25 @@ Symlink (~> and ~~>) rules:
   - File pair, B is a regular file with the same content as A (e.g. hardlink to A): replaced with symlink.
   - File pair, B is a regular file with different content -> error.
   - Directory pair, B is a real directory (no way to compare it with A) or a file -> error.
+
+Aggressive (--aggressive):
+  The same two phases, the same checks of path A, of the place for path B and of the filesystem. Only these
+  cases stop being errors - path B is replaced (atomically) with the link and the line is marked "OVERWRITTEN":
+  - hardlink pair: B is a file with different content, a file which is not readable, a broken symlink,
+    a symlink leading to something which is not a regular file.
+  - symlink pair: B is a symlink pointing elsewhere, a regular file with different content (or one which can't be
+    compared), a regular file in a directory pair.
+  Still an error with --aggressive: anything wrong with path A, B being a real directory (never removed), parent of B
+  not writable, A and B on different filesystems (hardlink), path B used by two different pairs.
+  Typical use: copies went stale because file A was replaced (saved through a temporary file, git checkout)
+  instead of being written in place - hardlink broke and file B stayed with the old content.
+
+Delete (--delete):
+  Removes path B of every pair: regular file (also hardlink to A - file A stays), or symlink (the symlink itself,
+  never what it points to). Path A is not checked and never touched. Parent directories are left in place.
+  Validation first (nothing is removed when it fails): B is a real directory (remove it manually), B is the
+  same file as A (it would remove the source), parent of B is not writable -> error.
+  B which doesn't exist is fine ("Nothing to delete"). Run without --delete afterwards to link everything again.
 
 Other safety nets:
   - The same path B used by two pairs with different path A or different arrow -> error.
@@ -223,6 +249,10 @@ function parseArgs(args) {
       pwdFromNextArg = false;
     } else if (arg === "--unlink") {
       options.unlink = true;
+    } else if (arg === "--aggressive") {
+      options.aggressive = true;
+    } else if (arg === "--delete") {
+      options.delete = true;
     } else if (arg === "--template") {
       options.template = true;
       const nextArg = args[i + 1];
@@ -377,7 +407,7 @@ function sameContent(fileA, sizeA, fileB, sizeB) {
   return fs.readFileSync(fileA).equals(fs.readFileSync(fileB));
 }
 const MIXED_PAIR_ERROR = `Path B ends with "/" (directory) but path A doesn't - add "/" to the end of path A to link directories`;
-function validateSymlinkPair(pair) {
+function validateSymlinkPair(pair, aggressive = false) {
   const nameA = pair.isDir ? "Directory" : "File";
   const errA = (msg) => `${nameA} A [${pair.rawA}] error:
    ${msg}`;
@@ -424,7 +454,14 @@ function validateSymlinkPair(pair) {
       }
       return errB(`Parent directory "${parentB}" is not writable (needed to replace symlink B)`);
     }
-    return errB(`Symlink points to "${current}" but expected "${pair.symlinkTarget}" (path A: "${pair.resolvedA}")`);
+    if (!aggressive) {
+      return errB(`Symlink points to "${current}" but expected "${pair.symlinkTarget}" (path A: "${pair.resolvedA}")`);
+    }
+    if (!isWritableDir(parentB)) {
+      return errB(`Parent directory "${parentB}" is not writable (needed to replace symlink B)`);
+    }
+    pair.overwritten = `Symlink B pointed to "${current}" instead of "${pair.symlinkTarget}"`;
+    return null;
   }
   if (lstatB.isDirectory()) {
     return errB(
@@ -432,29 +469,46 @@ function validateSymlinkPair(pair) {
     );
   }
   if (!pair.isDir && lstatB.isFile()) {
+    let overwritten;
     if (!sameInode(statA, lstatB)) {
       if (!isReadable(pair.resolvedA)) {
-        return errA(`File is not readable (needed to compare it with file B): "${pair.resolvedA}"`);
-      }
-      if (!isReadable(pair.resolvedB)) {
-        return errB(`File is not readable: "${pair.resolvedB}"`);
-      }
-      if (!sameContent(pair.resolvedA, statA.size, pair.resolvedB, lstatB.size)) {
-        return errB(
-          `Path is a regular file and its content does not match content of file A (it would be replaced with symlink): "${pair.resolvedB}"`
-        );
+        if (!aggressive) {
+          return errA(`File is not readable (needed to compare it with file B): "${pair.resolvedA}"`);
+        }
+        overwritten = `Path B was a regular file and its content could not be compared with file A`;
+      } else if (!isReadable(pair.resolvedB)) {
+        if (!aggressive) {
+          return errB(`File is not readable: "${pair.resolvedB}"`);
+        }
+        overwritten = `Path B was a regular file and its content could not be compared with file A`;
+      } else if (!sameContent(pair.resolvedA, statA.size, pair.resolvedB, lstatB.size)) {
+        if (!aggressive) {
+          return errB(
+            `Path is a regular file and its content does not match content of file A (it would be replaced with symlink): "${pair.resolvedB}"`
+          );
+        }
+        overwritten = `Path B was a regular file and its content did not match content of file A`;
       }
     }
-    if (isWritableDir(parentB)) {
-      return null;
+    if (!isWritableDir(parentB)) {
+      return errB(`Parent directory "${parentB}" is not writable (needed to replace file B with symlink)`);
     }
-    return errB(`Parent directory "${parentB}" is not writable (needed to replace file B with symlink)`);
+    pair.overwritten = overwritten;
+    return null;
+  }
+  if (aggressive && lstatB.isFile()) {
+    if (!isWritableDir(parentB)) {
+      return errB(`Parent directory "${parentB}" is not writable (needed to replace file B with symlink)`);
+    }
+    pair.overwritten = `Path B was a regular file, not a symlink`;
+    return null;
   }
   return errB(`Path exists but is not a symlink: "${pair.resolvedB}"`);
 }
 function executeSymlinkPair(pair, changedLabel) {
   const lstatB = lstatOrNull(pair.resolvedB);
   const type = pair.isDir ? "dir" : "file";
+  let changed = true;
   if (lstatB === null) {
     fs.mkdirSync(path.dirname(pair.resolvedB), { recursive: true });
     fs.symlinkSync(pair.symlinkTarget, pair.resolvedB, type);
@@ -463,6 +517,7 @@ function executeSymlinkPair(pair, changedLabel) {
     const current = fs.readlinkSync(pair.resolvedB);
     if (current === pair.symlinkTarget) {
       console.log(`   Already linked (symlink B -> "${current}")`);
+      changed = false;
     } else {
       replaceAtomically(pair.resolvedB, (tmpB) => fs.symlinkSync(pair.symlinkTarget, tmpB, type));
       console.log(`   ${changedLabel}: Replaced symlink B "${current}" -> "${pair.symlinkTarget}"`);
@@ -472,8 +527,9 @@ function executeSymlinkPair(pair, changedLabel) {
     console.log(`   ${changedLabel}: Replaced file B with symlink B -> "${pair.symlinkTarget}"`);
   }
   console.log(`   (B resolves to: ${fs.realpathSync(pair.resolvedB)}, path A: ${fs.realpathSync(pair.resolvedA)})`);
+  return changed;
 }
-function validateFilePair(pair) {
+function validateFilePair(pair, aggressive = false) {
   const errA = (msg) => `File A [${pair.rawA}] error:
    ${msg}`;
   const errB = (msg) => `File B [${pair.rawB}] error:
@@ -506,27 +562,42 @@ function validateFilePair(pair) {
     return parentError === null ? null : errB(parentError);
   }
   const isSymlinkB = lstatB.isSymbolicLink();
-  let statB;
+  let overwritten;
+  let statB = null;
   try {
     statB = fs.statSync(pair.resolvedB);
   } catch (err) {
-    if (isSymlinkB) {
+    if (!isSymlinkB) {
+      return errB(`Cannot access path: "${pair.resolvedB}": ${err.message}`);
+    }
+    if (!aggressive) {
       return errB(
         `Path is a broken symlink (points to "${fs.readlinkSync(pair.resolvedB)}"), remove it manually: "${
           pair.resolvedB
         }"`
       );
     }
-    return errB(`Cannot access path: "${pair.resolvedB}": ${err.message}`);
+    overwritten = `Path B was a broken symlink (pointed to "${fs.readlinkSync(pair.resolvedB)}")`;
   }
-  if (!statB.isFile()) {
-    return errB(`Path is not a regular file: "${pair.resolvedB}"`);
-  }
-  if (!isSymlinkB && sameInode(statA, statB)) {
-    return null;
-  }
-  if (!isReadable(pair.resolvedB)) {
-    return errB(`File is not readable: "${pair.resolvedB}"`);
+  if (statB !== null) {
+    if (!statB.isFile()) {
+      if (!aggressive || !isSymlinkB) {
+        return errB(`Path is not a regular file: "${pair.resolvedB}"`);
+      }
+      overwritten = `Path B was a symlink leading to something which is not a regular file (pointed to "${fs.readlinkSync(
+        pair.resolvedB
+      )}")`;
+    } else {
+      if (!isSymlinkB && sameInode(statA, statB)) {
+        return null;
+      }
+      if (!isReadable(pair.resolvedB)) {
+        if (!aggressive) {
+          return errB(`File is not readable: "${pair.resolvedB}"`);
+        }
+        overwritten = `File B was not readable (its content was not compared with file A)`;
+      }
+    }
   }
   const parentOfB = path.dirname(pair.resolvedB);
   if (!isWritableDir(parentOfB)) {
@@ -537,9 +608,17 @@ function validateFilePair(pair) {
       `File A and file B are on different filesystems (hardlinks cannot cross filesystems): "${pair.resolvedA}" vs "${pair.resolvedB}"`
     );
   }
-  if (!sameContent(pair.resolvedA, statA.size, pair.resolvedB, statB.size)) {
-    return errB(`Content of file B does not match content of file A`);
+  if (
+    overwritten === void 0 &&
+    statB !== null &&
+    !sameContent(pair.resolvedA, statA.size, pair.resolvedB, statB.size)
+  ) {
+    if (!aggressive) {
+      return errB(`Content of file B does not match content of file A`);
+    }
+    overwritten = `Content of file B did not match content of file A`;
   }
+  pair.overwritten = overwritten;
   return null;
 }
 function executeFilePair(pair, changedLabel) {
@@ -548,7 +627,7 @@ function executeFilePair(pair, changedLabel) {
   if (lstatB !== null) {
     if (!lstatB.isSymbolicLink() && sameInode(statA, lstatB)) {
       console.log(`   Already linked (inode A: ${statA.ino}, inode B: ${lstatB.ino})`);
-      return;
+      return false;
     }
     replaceAtomically(pair.resolvedB, (tmpB) => fs.linkSync(pair.resolvedA, tmpB));
     const newStatB2 = fs.lstatSync(pair.resolvedB);
@@ -556,7 +635,7 @@ function executeFilePair(pair, changedLabel) {
     console.log(
       `   ${changedLabel}: Replaced ${what} with hardlink to file A (inode A: ${statA.ino}, inode B: ${newStatB2.ino})`
     );
-    return;
+    return true;
   }
   fs.mkdirSync(path.dirname(pair.resolvedB), { recursive: true });
   fs.linkSync(pair.resolvedA, pair.resolvedB);
@@ -564,6 +643,59 @@ function executeFilePair(pair, changedLabel) {
   console.log(
     `   ${changedLabel}: Created hardlink from file A to file B (inode A: ${statA.ino}, inode B: ${newStatB.ino})`
   );
+  return true;
+}
+function deletePairs(pairs, deletedLabel) {
+  const errors = [];
+  for (const pair of pairs) {
+    const labelB = pair.kind === "hardlink" ? "File B" : "Symlink B";
+    const errB = (msg) => `${labelB} [${pair.rawB}] error:
+   ${msg}`;
+    const lstatB = lstatOrNull(pair.resolvedB);
+    if (lstatB === null) {
+      continue;
+    }
+    if (
+      pair.resolvedB === pair.resolvedA ||
+      (!lstatB.isSymbolicLink() && sameRealPath(pair.resolvedA, pair.resolvedB))
+    ) {
+      errors.push(errB(`Path B is the same file as path A - deleting it would delete the source: "${pair.resolvedB}"`));
+      continue;
+    }
+    if (lstatB.isDirectory()) {
+      errors.push(
+        errB(
+          `Path is a real directory - --delete removes only files and symlinks, remove it manually: "${pair.resolvedB}"`
+        )
+      );
+      continue;
+    }
+    const parentB = path.dirname(pair.resolvedB);
+    if (!isWritableDir(parentB)) {
+      errors.push(errB(`Parent directory "${parentB}" is not writable (needed to delete path B)`));
+    }
+  }
+  if (errors.length > 0) {
+    fail(errors.join("\n\n") + "\n");
+  }
+  for (const pair of pairs) {
+    console.log(`
+${pair.rawLine}`);
+    const lstatB = lstatOrNull(pair.resolvedB);
+    if (lstatB === null) {
+      console.log(`   Nothing to delete (path B does not exist)`);
+      continue;
+    }
+    try {
+      fs.unlinkSync(pair.resolvedB);
+    } catch (err) {
+      fail(
+        `Error: failed on line "${pair.rawLine.trim()}": ${err.message}
+   Lines above were already processed, this line and lines below were not.`
+      );
+    }
+    console.log(`   ${deletedLabel}: Removed ${lstatB.isSymbolicLink() ? "symlink B" : "file B"}`);
+  }
 }
 function unlinkPairs(pairs, unlinkedLabel) {
   let failures = 0;
@@ -747,6 +879,8 @@ async function run(args) {
     if (
       options.configFile !== void 0 ||
       options.unlink ||
+      options.aggressive ||
+      options.delete ||
       options.gitignorePath !== void 0 ||
       options.pwdOverride !== void 0 ||
       options.useCwd
@@ -764,6 +898,12 @@ async function run(args) {
   }
   if (options.unlink && options.gitignorePath) {
     fail("Error: --unlink flag cannot be used together with --gitignore flag.");
+  }
+  if (options.delete && (options.unlink || options.aggressive || options.gitignorePath)) {
+    fail("Error: --delete flag cannot be used together with --unlink, --aggressive nor --gitignore flag.");
+  }
+  if (options.aggressive && options.unlink) {
+    fail("Error: --aggressive flag cannot be used together with --unlink flag.");
   }
   const rawConfigPath = options.configFile;
   const configPath = path.resolve(process.cwd(), expandHome(rawConfigPath));
@@ -810,6 +950,10 @@ async function run(args) {
     }
     return;
   }
+  if (options.delete) {
+    deletePairs(pairs, `${green}DELETED${reset}`);
+    return;
+  }
   const errors = [];
   const gitignoreEntries = [];
   const seenB = /* @__PURE__ */ new Map();
@@ -826,7 +970,9 @@ async function run(args) {
       );
       continue;
     }
-    const pairError = isHardlink ? validateFilePair(pair) : validateSymlinkPair(pair);
+    const pairError = isHardlink
+      ? validateFilePair(pair, options.aggressive)
+      : validateSymlinkPair(pair, options.aggressive);
     if (pairError !== null) {
       errors.push(pairError);
       continue;
@@ -850,10 +996,13 @@ async function run(args) {
     console.log(`
 ${pair.rawLine}`);
     try {
-      if (pair.kind === "hardlink") {
-        executeFilePair(pair, `${green}CHANGED${reset}`);
-      } else {
-        executeSymlinkPair(pair, `${green}CHANGED${reset}`);
+      const changed =
+        pair.kind === "hardlink"
+          ? executeFilePair(pair, `${green}CHANGED${reset}`)
+          : // symlink pair - symlink B -> A
+            executeSymlinkPair(pair, `${green}CHANGED${reset}`);
+      if (changed && pair.overwritten !== void 0) {
+        console.log(`   ${green}OVERWRITTEN${reset}: ${pair.overwritten}`);
       }
     } catch (err) {
       fail(
