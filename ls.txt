@@ -11,7 +11,7 @@
 -rw-r--r--    8.8K ./_skills_search_other_too/bash-tests/SKILL.md
 -rw-r--r--    7.2K ./_skills_search_other_too/bash-tests/test.sh
 -rw-r--r--    2.6K ./_skills_search_other_too/coding-style/SKILL.md
--rw-r--r--   10.2K ./_skills_search_other_too/context-logger/SKILL.md
+-rw-r--r--   11.2K ./_skills_search_other_too/context-logger/SKILL.md
 -rw-r--r--    3.1K ./_skills_search_other_too/docker-coding-style/SKILL.md
 -rw-r--r--    4.3K ./_skills_search_other_too/grug/SKILL.md
 -rw-r--r--    6.0K ./_skills_search_other_too/prettier/SKILL.md
@@ -33,7 +33,7 @@
 -rw-r--r--   19.9K ./gcp-css.css
 -rw-r--r--   13.1K ./index.html
 -rw-r--r--   12.2K ./_bash/hardlink/SKILL.md
--rw-r--r--   10.2K ./_skills_search_other_too/context-logger/SKILL.md
+-rw-r--r--   11.2K ./_skills_search_other_too/context-logger/SKILL.md
 -rw-r--r--    8.8K ./_skills_search_other_too/bash-tests/SKILL.md
 -rw-r--r--    7.2K ./_skills_search_other_too/bash-tests/test.sh
 -rw-r--r--    6.4K ./_skills_search_other_too/skill-builder/SKILL.md
