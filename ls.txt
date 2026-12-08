@@ -16,14 +16,15 @@
 -rw-r--r--    4.3K ./_skills_search_other_too/grug/SKILL.md
 -rw-r--r--    6.0K ./_skills_search_other_too/prettier/SKILL.md
 -rw-r--r--    6.4K ./_skills_search_other_too/skill-builder/SKILL.md
+-rw-r--r--    754B ./_skills_search_other_too/skill-update/SKILL.md
 -rw-r--r--    3.1K ./_skills_search_other_too/textarea-resize/SKILL.md
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.js
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.ts
 -rw-r--r--    5.0K ./_skills_search_other_too/textarea-resize/textareaResize.js
 -rw-r--r--    5.8K ./_skills_search_other_too/textarea-resize/textareaResize.ts
 -rw-r--r--   19.9K ./gcp-css.css
--rw-r--r--   13.4K ./index.html
--rw-r--r--    3.5K ./skills.json
+-rw-r--r--   14.0K ./index.html
+-rw-r--r--    3.8K ./skills.json
 
 # sorted by size (biggest first)
 
@@ -31,7 +32,7 @@
 -rw-r--r--   60.9K ./_bash/hardlink/hardlink.ts
 -rw-r--r--   39.5K ./_bash/hardlink/hardlink.js
 -rw-r--r--   19.9K ./gcp-css.css
--rw-r--r--   13.4K ./index.html
+-rw-r--r--   14.0K ./index.html
 -rw-r--r--   12.2K ./_bash/hardlink/SKILL.md
 -rw-r--r--   11.2K ./_skills_search_other_too/context-logger/SKILL.md
 -rw-r--r--    8.8K ./_skills_search_other_too/bash-tests/SKILL.md
@@ -42,7 +43,7 @@
 -rw-r--r--    5.4K ./_skills_search_other_too/bash-scripting/SKILL.md
 -rw-r--r--    5.0K ./_skills_search_other_too/textarea-resize/textareaResize.js
 -rw-r--r--    4.3K ./_skills_search_other_too/grug/SKILL.md
--rw-r--r--    3.5K ./skills.json
+-rw-r--r--    3.8K ./skills.json
 -rw-r--r--    3.1K ./_skills_search_other_too/textarea-resize/SKILL.md
 -rw-r--r--    3.1K ./_skills_search_other_too/docker-coding-style/SKILL.md
 -rw-r--r--    2.6K ./_skills_search_other_too/coding-style/SKILL.md
@@ -51,3 +52,4 @@
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.js
 -rw-r--r--    979B ./_bash/hardlink/ABOUT.md
 -rw-r--r--    954B ./README.md
+-rw-r--r--    754B ./_skills_search_other_too/skill-update/SKILL.md

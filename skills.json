@@ -11,6 +11,7 @@
     "npx skills add stopsopa/skills -s hardlink -a claude-code universal -y",
     "npx skills add stopsopa/skills -s prettier -a claude-code universal -y",
     "npx skills add stopsopa/skills -s skill-builder -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s skill-update -a claude-code universal -y",
     "npx skills add stopsopa/skills -s textarea-resize -a claude-code universal -y"
   ],
   "skills": [
@@ -67,6 +68,12 @@
       "dir": "_skills_search_other_too/skill-builder",
       "sourceDir": "skills_search_other_too/skill-builder",
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/skill-builder"
+    },
+    {
+      "name": "skill-update",
+      "dir": "_skills_search_other_too/skill-update",
+      "sourceDir": "skills_search_other_too/skill-update",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/skill-update"
     },
     {
       "name": "textarea-resize",
