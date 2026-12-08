@@ -16,7 +16,7 @@
 -rw-r--r--    4.3K ./_skills_search_other_too/grug/SKILL.md
 -rw-r--r--    6.0K ./_skills_search_other_too/prettier/SKILL.md
 -rw-r--r--    6.4K ./_skills_search_other_too/skill-builder/SKILL.md
--rw-r--r--    754B ./_skills_search_other_too/skill-update/SKILL.md
+-rw-r--r--    1.4K ./_skills_search_other_too/skill-update/SKILL.md
 -rw-r--r--    3.1K ./_skills_search_other_too/textarea-resize/SKILL.md
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.js
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.ts
@@ -48,8 +48,8 @@
 -rw-r--r--    3.1K ./_skills_search_other_too/docker-coding-style/SKILL.md
 -rw-r--r--    2.6K ./_skills_search_other_too/coding-style/SKILL.md
 -rw-r--r--    1.8K ./.github/workflows/pages.yml
+-rw-r--r--    1.4K ./_skills_search_other_too/skill-update/SKILL.md
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.ts
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.js
 -rw-r--r--    979B ./_bash/hardlink/ABOUT.md
 -rw-r--r--    954B ./README.md
--rw-r--r--    754B ./_skills_search_other_too/skill-update/SKILL.md
