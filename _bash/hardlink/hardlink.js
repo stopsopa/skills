@@ -8,14 +8,15 @@ import path from "node:path";
 import os from "node:os";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-class HardlinkError extends Error {}
+class HardlinkError extends Error {
+}
 function fail(msg) {
   throw new HardlinkError(msg);
 }
 const ARROWS = {
   "->": "hardlink",
   "~>": "symlink-relative",
-  "~~>": "symlink-absolute",
+  "~~>": "symlink-absolute"
 };
 const DEFAULT_TEMPLATE_PATH = "hardlink.md";
 const TEMPLATE = `\`\`\`sh
@@ -219,7 +220,7 @@ function extractPathString(token) {
   if (mdMatch) {
     cleaned = mdMatch[1].trim();
   }
-  if ((cleaned.startsWith('"') && cleaned.endsWith('"')) || (cleaned.startsWith("'") && cleaned.endsWith("'"))) {
+  if (cleaned.startsWith('"') && cleaned.endsWith('"') || cleaned.startsWith("'") && cleaned.endsWith("'")) {
     cleaned = cleaned.slice(1, -1);
   }
   return cleaned;
@@ -305,19 +306,19 @@ function resolveBaseDir(configFilePath, options) {
     const resolved = path.resolve(process.cwd(), expandHome(options.pwdOverride));
     return {
       baseDir: resolved,
-      reason: `--pwd parameter with explicit path "${options.pwdOverride}"`,
+      reason: `--pwd parameter with explicit path "${options.pwdOverride}"`
     };
   }
   if (options.useCwd) {
     return {
       baseDir: process.cwd(),
-      reason: "--pwd flag using current working directory",
+      reason: "--pwd flag using current working directory"
     };
   }
   const configDir = path.dirname(path.resolve(process.cwd(), expandHome(configFilePath)));
   return {
     baseDir: configDir,
-    reason: `config.md location (${configDir})`,
+    reason: `config.md location (${configDir})`
   };
 }
 function isReadable(p) {
@@ -572,9 +573,7 @@ function validateFilePair(pair, aggressive = false) {
     }
     if (!aggressive) {
       return errB(
-        `Path is a broken symlink (points to "${fs.readlinkSync(pair.resolvedB)}"), remove it manually: "${
-          pair.resolvedB
-        }"`
+        `Path is a broken symlink (points to "${fs.readlinkSync(pair.resolvedB)}"), remove it manually: "${pair.resolvedB}"`
       );
     }
     overwritten = `Path B was a broken symlink (pointed to "${fs.readlinkSync(pair.resolvedB)}")`;
@@ -608,11 +607,7 @@ function validateFilePair(pair, aggressive = false) {
       `File A and file B are on different filesystems (hardlinks cannot cross filesystems): "${pair.resolvedA}" vs "${pair.resolvedB}"`
     );
   }
-  if (
-    overwritten === void 0 &&
-    statB !== null &&
-    !sameContent(pair.resolvedA, statA.size, pair.resolvedB, statB.size)
-  ) {
+  if (overwritten === void 0 && statB !== null && !sameContent(pair.resolvedA, statA.size, pair.resolvedB, statB.size)) {
     if (!aggressive) {
       return errB(`Content of file B does not match content of file A`);
     }
@@ -655,10 +650,7 @@ function deletePairs(pairs, deletedLabel) {
     if (lstatB === null) {
       continue;
     }
-    if (
-      pair.resolvedB === pair.resolvedA ||
-      (!lstatB.isSymbolicLink() && sameRealPath(pair.resolvedA, pair.resolvedB))
-    ) {
+    if (pair.resolvedB === pair.resolvedA || !lstatB.isSymbolicLink() && sameRealPath(pair.resolvedA, pair.resolvedB)) {
       errors.push(errB(`Path B is the same file as path A - deleting it would delete the source: "${pair.resolvedB}"`));
       continue;
     }
@@ -809,7 +801,7 @@ function parseConfigFile(content, baseDir) {
         arrow,
         kind,
         isDir,
-        symlinkTarget,
+        symlinkTarget
       });
     }
   }
@@ -819,7 +811,9 @@ function parseConfigFile(content, baseDir) {
   if (blockErrors.length > 0) {
     fail(
       `Error: config file: pairs have to be inside of ${BLOCK_START} ... ${BLOCK_END} block (otherwise prettier escapes characters like * and _ in paths):
-   ${blockErrors.join("\n   ")}`
+   ${blockErrors.join(
+        "\n   "
+      )}`
     );
   }
   return pairs;
@@ -876,15 +870,7 @@ function updateGitignore(gitignoreFilePath, relativePathsToAdd) {
 async function run(args) {
   const options = parseArgs(args);
   if (options.template && !options.help) {
-    if (
-      options.configFile !== void 0 ||
-      options.unlink ||
-      options.aggressive ||
-      options.delete ||
-      options.gitignorePath !== void 0 ||
-      options.pwdOverride !== void 0 ||
-      options.useCwd
-    ) {
+    if (options.configFile !== void 0 || options.unlink || options.aggressive || options.delete || options.gitignorePath !== void 0 || options.pwdOverride !== void 0 || options.useCwd) {
       fail(
         "Error: --template cannot be used together with config file nor with other options (usage: --template [path])."
       );
@@ -970,9 +956,7 @@ async function run(args) {
       );
       continue;
     }
-    const pairError = isHardlink
-      ? validateFilePair(pair, options.aggressive)
-      : validateSymlinkPair(pair, options.aggressive);
+    const pairError = isHardlink ? validateFilePair(pair, options.aggressive) : validateSymlinkPair(pair, options.aggressive);
     if (pairError !== null) {
       errors.push(pairError);
       continue;
@@ -996,11 +980,10 @@ async function run(args) {
     console.log(`
 ${pair.rawLine}`);
     try {
-      const changed =
-        pair.kind === "hardlink"
-          ? executeFilePair(pair, `${green}CHANGED${reset}`)
-          : // symlink pair - symlink B -> A
-            executeSymlinkPair(pair, `${green}CHANGED${reset}`);
+      const changed = pair.kind === "hardlink" ? executeFilePair(pair, `${green}CHANGED${reset}`) : (
+        // symlink pair - symlink B -> A
+        executeSymlinkPair(pair, `${green}CHANGED${reset}`)
+      );
       if (changed && pair.overwritten !== void 0) {
         console.log(`   ${green}OVERWRITTEN${reset}: ${pair.overwritten}`);
       }
@@ -1053,5 +1036,5 @@ export {
   run,
   showHelp,
   toGitignoreEntry,
-  updateGitignore,
+  updateGitignore
 };

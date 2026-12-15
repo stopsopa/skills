@@ -5,10 +5,8 @@
     "npx skills add stopsopa/skills -s bash-scripting -a claude-code universal -y",
     "npx skills add stopsopa/skills -s bash-tests -a claude-code universal -y",
     "npx skills add stopsopa/skills -s coding-style -a claude-code universal -y",
-    "npx skills add stopsopa/skills -s context-logger -a claude-code universal -y",
     "npx skills add stopsopa/skills -s docker-coding-style -a claude-code universal -y",
     "npx skills add stopsopa/skills -s github-actions-fix -a claude-code universal -y",
-    "npx skills add stopsopa/skills -s grug -a claude-code universal -y",
     "npx skills add stopsopa/skills -s hardlink -a claude-code universal -y",
     "npx skills add stopsopa/skills -s prettier -a claude-code universal -y",
     "npx skills add stopsopa/skills -s skill-builder -a claude-code universal -y",
@@ -41,12 +39,6 @@
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/coding-style"
     },
     {
-      "name": "context-logger",
-      "dir": "_skills_search_other_too/context-logger",
-      "sourceDir": "skills_search_other_too/context-logger",
-      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/context-logger"
-    },
-    {
       "name": "docker-coding-style",
       "dir": "_skills_search_other_too/docker-coding-style",
       "sourceDir": "skills_search_other_too/docker-coding-style",
@@ -57,12 +49,6 @@
       "dir": "_skills_search_other_too/github-actions-fix",
       "sourceDir": "skills_search_other_too/github-actions-fix",
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/github-actions-fix"
-    },
-    {
-      "name": "grug",
-      "dir": "_skills_search_other_too/grug",
-      "sourceDir": "skills_search_other_too/grug",
-      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/grug"
     },
     {
       "name": "prettier",

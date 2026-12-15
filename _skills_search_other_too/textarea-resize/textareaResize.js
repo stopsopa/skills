@@ -9,7 +9,44 @@ let handleInput = null;
 let observer = null;
 let resizeObserver = null;
 let originalValueDescriptor;
-const th = (msg) => new Error(`textareaResize.ts error: ${msg}`);
+const th = (msg) => new Error(`TextareaResize.ts error: ${msg}`);
+function rememberScroll(target) {
+  const list = [];
+  let node = target;
+  while (node) {
+    if (node instanceof Element && (node.scrollTop !== 0 || node.scrollLeft !== 0)) {
+      list.push({ element: node, top: node.scrollTop, left: node.scrollLeft });
+    }
+    if (node instanceof Element && node.assignedSlot) {
+      node = node.assignedSlot;
+    } else if (node instanceof ShadowRoot) {
+      node = node.host;
+    } else {
+      node = node.parentNode;
+    }
+  }
+  const x = window.scrollX;
+  const y = window.scrollY;
+  return () => {
+    list.forEach(({ element, top, left }) => {
+      if (element.scrollTop !== top || element.scrollLeft !== left) {
+        element.scrollTo({ top, left, behavior: "instant" });
+      }
+    });
+    if (window.scrollX !== x || window.scrollY !== y) {
+      window.scrollTo({ top: y, left: x, behavior: "instant" });
+    }
+  };
+}
+function extraHeight(target) {
+  const style = getComputedStyle(target);
+  const borders = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+  if (target.offsetHeight === 0) {
+    return 0;
+  }
+  const scrollbar = Math.max(0, Math.round(target.offsetHeight - target.clientHeight - borders));
+  return scrollbar + (style.boxSizing === "border-box" ? Math.round(borders) : 0);
+}
 function resizeTextarea(target, mode) {
   if (target.matches("textarea[data-textareaautoresize]")) {
     const id = target.getAttribute("data-textareaautoresize");
@@ -28,19 +65,42 @@ function resizeTextarea(target, mode) {
       }
     }
     if (mode === "update") {
-      addCss(`textarea[data-textareaautoresize="${id}"]{opacity: 0;height: auto;}`, {
-        id,
+      const restoreScroll = rememberScroll(target);
+      addCss(`textarea[data-textareaautoresize="${id}"]{overflow-y: hidden;resize: none;height: auto;}`, {
+        id
       });
-      requestAnimationFrame(() => {
-        const height = target.scrollHeight;
-        addCss(`textarea[data-textareaautoresize="${id}"]{overflow-y: hidden;resize: none;height:${height}px;}`, {
-          id,
-        });
+      const height = target.scrollHeight + extraHeight(target);
+      addCss(`textarea[data-textareaautoresize="${id}"]{overflow-y: hidden;resize: none;height:${height}px;}`, {
+        id
       });
+      restoreScroll();
       return;
     }
     removeCss({ id });
   }
+}
+function patchValueSetter() {
+  if (originalValueDescriptor || typeof HTMLTextAreaElement === "undefined") {
+    return;
+  }
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+  if (!descriptor?.get || !descriptor?.set) {
+    return;
+  }
+  originalValueDescriptor = descriptor;
+  const originalGet = descriptor.get;
+  const originalSet = descriptor.set;
+  Object.defineProperty(HTMLTextAreaElement.prototype, "value", {
+    configurable: descriptor.configurable,
+    enumerable: descriptor.enumerable,
+    get() {
+      return originalGet.call(this);
+    },
+    set(value) {
+      originalSet.call(this, value);
+      resizeTextarea(this, "update");
+    }
+  });
 }
 function handleAddedNode(node) {
   if (!(node instanceof Element)) {
@@ -81,11 +141,7 @@ function initListener() {
       mutations.forEach((mutation) => {
         mutation.addedNodes.forEach(handleAddedNode);
         mutation.removedNodes.forEach(handleRemovedNode);
-        if (
-          mutation.type === "attributes" &&
-          mutation.attributeName === "width" &&
-          mutation.target instanceof HTMLTextAreaElement
-        ) {
+        if (mutation.type === "attributes" && mutation.attributeName === "width" && mutation.target instanceof HTMLTextAreaElement) {
           resizeTextarea(mutation.target, "update");
         }
       });
@@ -94,7 +150,7 @@ function initListener() {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["width"],
+      attributeFilter: ["width"]
     });
     resizeObserver = new ResizeObserver((entries) => {
       entries.forEach((entry) => {
@@ -106,22 +162,7 @@ function initListener() {
     document.querySelectorAll("textarea[data-textareaautoresize]").forEach((textarea) => {
       resizeObserver?.observe(textarea);
     });
-    originalValueDescriptor = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
-    if (originalValueDescriptor?.get && originalValueDescriptor?.set) {
-      const originalGet = originalValueDescriptor.get;
-      const originalSet = originalValueDescriptor.set;
-      Object.defineProperty(HTMLTextAreaElement.prototype, "value", {
-        configurable: originalValueDescriptor.configurable,
-        enumerable: originalValueDescriptor.enumerable,
-        get() {
-          return originalGet.call(this);
-        },
-        set(value) {
-          originalSet.call(this, value);
-          resizeTextarea(this, "update");
-        },
-      });
-    }
+    patchValueSetter();
   }
   count++;
 }
@@ -149,6 +190,7 @@ function tearDownListener() {
   }
 }
 if (typeof window !== "undefined" && typeof document !== "undefined") {
+  patchValueSetter();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initListener);
   } else {
@@ -157,10 +199,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 }
 var textareaResize_default = {
   initTextareaAutoResize: initListener,
-  tearDownTextareaAutoResize: tearDownListener,
+  tearDownTextareaAutoResize: tearDownListener
 };
 export {
   textareaResize_default as default,
   initListener as initTextareaAutoResize,
-  tearDownListener as tearDownTextareaAutoResize,
+  tearDownListener as tearDownTextareaAutoResize
 };
