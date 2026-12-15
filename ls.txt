@@ -16,7 +16,7 @@
 -rw-r--r--    6.0K ./_skills_search_other_too/prettier/SKILL.md
 -rw-r--r--    6.4K ./_skills_search_other_too/skill-builder/SKILL.md
 -rw-r--r--    1.4K ./_skills_search_other_too/skill-update/SKILL.md
--rw-r--r--    6.6K ./_skills_search_other_too/stopsopa_icons/SKILL.md
+-rw-r--r--    7.4K ./_skills_search_other_too/stopsopa_icons/SKILL.md
 -rw-r--r--   17.6K ./_skills_search_other_too/stopsopa_icons/index.html
 -rw-r--r--    4.8K ./_skills_search_other_too/textarea-resize/SKILL.md
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.js
@@ -38,8 +38,8 @@
 -rw-r--r--   12.2K ./_bash/hardlink/SKILL.md
 -rw-r--r--   11.2K ./_skills_search_other_too/textarea-resize/textareaResize.ts
 -rw-r--r--    8.8K ./_skills_search_other_too/bash-tests/SKILL.md
+-rw-r--r--    7.4K ./_skills_search_other_too/stopsopa_icons/SKILL.md
 -rw-r--r--    7.2K ./_skills_search_other_too/bash-tests/test.sh
--rw-r--r--    6.6K ./_skills_search_other_too/stopsopa_icons/SKILL.md
 -rw-r--r--    6.4K ./_skills_search_other_too/skill-builder/SKILL.md
 -rw-r--r--    6.4K ./_skills_search_other_too/textarea-resize/textareaResize.js
 -rw-r--r--    6.0K ./_skills_search_other_too/prettier/SKILL.md
