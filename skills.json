@@ -5,6 +5,8 @@
     "npx skills add stopsopa/skills -s bash-scripting -a claude-code universal -y",
     "npx skills add stopsopa/skills -s bash-tests -a claude-code universal -y",
     "npx skills add stopsopa/skills -s coding-style -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s commithelp -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s context-logger -a claude-code universal -y",
     "npx skills add stopsopa/skills -s docker-coding-style -a claude-code universal -y",
     "npx skills add stopsopa/skills -s github-actions-fix -a claude-code universal -y",
     "npx skills add stopsopa/skills -s hardlink -a claude-code universal -y",
@@ -15,6 +17,12 @@
     "npx skills add stopsopa/skills -s textarea-resize -a claude-code universal -y"
   ],
   "skills": [
+    {
+      "name": "commithelp",
+      "dir": "_.agents/skills/commithelp",
+      "sourceDir": ".agents/skills/commithelp",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/.agents/skills/commithelp"
+    },
     {
       "name": "hardlink",
       "dir": "_bash/hardlink",
@@ -38,6 +46,18 @@
       "dir": "_skills_search_other_too/coding-style",
       "sourceDir": "skills_search_other_too/coding-style",
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/coding-style"
+    },
+    {
+      "name": "commithelp",
+      "dir": "_skills_search_other_too/commithelp",
+      "sourceDir": "skills_search_other_too/commithelp",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/commithelp"
+    },
+    {
+      "name": "context-logger",
+      "dir": "_skills_search_other_too/context-logger",
+      "sourceDir": "skills_search_other_too/context-logger",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/context-logger"
     },
     {
       "name": "docker-coding-style",

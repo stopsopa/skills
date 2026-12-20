@@ -33,6 +33,7 @@ Arrows (spaces around the arrow are required):
 - \`->\` hardlink (files only)
 - \`~>\` relative symlink (file or directory)
 - \`~~>\` absolute symlink (file or directory)
+- \`?\` right after the arrow (\`->?\`, \`~>?\`, \`~~>?\`): optional pair, skipped when SOURCE doesn't exist
 - directories have to end with / in SOURCE
 
 <!-- prettier-ignore-start -->
@@ -76,6 +77,9 @@ Arrows (kind of link is always explicit):
   A -> B      hardlink           B is another name of file A (same inode). Files only, same filesystem only.
   A ~> B      relative symlink   B is a symlink with path to A relative to the directory of B.
   A ~~> B     absolute symlink   B is a symlink with absolute path to A.
+
+  "?" right after the arrow (A ->? B, A ~>? B, A ~~>? B) makes the pair optional: it is skipped when path A
+  doesn't exist. See "Optional pair" below.
 
 File or directory (explicit too - decided by the end of path A, checked against the disk):
   path A without "/" at the end   A has to be a regular file
@@ -187,6 +191,14 @@ Delete (--delete):
   Validation first (nothing is removed when it fails): B is a real directory (remove it manually), B is the
   same file as A (it would remove the source), parent of B is not writable -> error.
   B which doesn't exist is fine ("Nothing to delete"). Run without --delete afterwards to link everything again.
+
+Optional pair (->?, ~>?, ~~>?):
+  For path A which exists only on some machines (e.g. config of an application which is not installed in CI).
+  - A exists: exactly like the arrow without "?" - the same checks, the same errors.
+  - A doesn't exist: the pair is skipped ("Skipped"), it is not an error. Path B is not checked and not touched,
+    whatever is there (also with --aggressive).
+  - With --gitignore path B of a skipped pair is still added, so gitignore is the same on every machine.
+  - --unlink and --delete work like for the arrow without "?" (they never require path A).
 
 Other safety nets:
   - The same path B used by two pairs with different path A or different arrow -> error.
@@ -771,20 +783,21 @@ function parseConfigFile(content, baseDir) {
       }
       continue;
     }
-    const match = trimmed.match(/^(.*?)\s+(->|~>|~~>)\s+(.*)$/);
+    const match = trimmed.match(/^(.*?)\s+(->|~>|~~>)(\?)?\s+(.*)$/);
     if (match) {
       if (blockOpenedAt === 0) {
         blockErrors.push(`line ${lineNumber}: pair outside of the block: ${trimmed}`);
         continue;
       }
       const rawA = extractPathString(match[1]);
-      const arrow = match[2];
-      const rawB = extractPathString(match[3]);
+      const optional = match[3] === "?";
+      const arrow = `${match[2]}${optional ? "?" : ""}`;
+      const rawB = extractPathString(match[4]);
       const expandedA = expandHome(rawA);
       const expandedB = expandHome(rawB);
       const resolvedA = path.resolve(baseDir, expandedA);
       const resolvedB = path.resolve(baseDir, expandedB);
-      const kind = ARROWS[arrow];
+      const kind = ARROWS[match[2]];
       const isDir = rawA.endsWith("/");
       let symlinkTarget = "";
       if (kind === "symlink-absolute") {
@@ -799,6 +812,7 @@ function parseConfigFile(content, baseDir) {
         resolvedA,
         resolvedB,
         arrow,
+        optional,
         kind,
         isDir,
         symlinkTarget
@@ -956,10 +970,14 @@ async function run(args) {
       );
       continue;
     }
-    const pairError = isHardlink ? validateFilePair(pair, options.aggressive) : validateSymlinkPair(pair, options.aggressive);
-    if (pairError !== null) {
-      errors.push(pairError);
-      continue;
+    if (pair.optional && !fs.existsSync(pair.resolvedA)) {
+      pair.skipped = true;
+    } else {
+      const pairError = isHardlink ? validateFilePair(pair, options.aggressive) : validateSymlinkPair(pair, options.aggressive);
+      if (pairError !== null) {
+        errors.push(pairError);
+        continue;
+      }
     }
     if (resolvedGitignore) {
       const entry = toGitignoreEntry(path.dirname(resolvedGitignore), pair.resolvedB);
@@ -979,6 +997,10 @@ async function run(args) {
   for (const pair of pairs) {
     console.log(`
 ${pair.rawLine}`);
+    if (pair.skipped) {
+      console.log(`   Skipped: optional pair ("${pair.arrow}"), path A does not exist: "${pair.resolvedA}"`);
+      continue;
+    }
     try {
       const changed = pair.kind === "hardlink" ? executeFilePair(pair, `${green}CHANGED${reset}`) : (
         // symlink pair - symlink B -> A
