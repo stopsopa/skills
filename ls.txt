@@ -16,7 +16,7 @@
 -rw-r--r--    3.1K ./_skills_search_other_too/docker-coding-style/SKILL.md
 -rw-r--r--    1.0K ./_skills_search_other_too/github-actions-fix/SKILL.md
 -rw-r--r--    6.0K ./_skills_search_other_too/prettier/SKILL.md
--rw-r--r--    225B ./_skills_search_other_too/securenv-xx/SKILL.md
+-rw-r--r--    7.5K ./_skills_search_other_too/securenv-xx/SKILL.md
 -rw-r--r--    6.4K ./_skills_search_other_too/skill-builder/SKILL.md
 -rw-r--r--    1.4K ./_skills_search_other_too/skill-update/SKILL.md
 -rw-r--r--    7.5K ./_skills_search_other_too/stopsopa_icons/SKILL.md
@@ -42,6 +42,7 @@
 -rw-r--r--   11.5K ./_skills_search_other_too/context-logger/SKILL.md
 -rw-r--r--   11.2K ./_skills_search_other_too/textarea-resize/textareaResize.ts
 -rw-r--r--    8.8K ./_skills_search_other_too/bash-tests/SKILL.md
+-rw-r--r--    7.5K ./_skills_search_other_too/securenv-xx/SKILL.md
 -rw-r--r--    7.5K ./_skills_search_other_too/stopsopa_icons/SKILL.md
 -rw-r--r--    7.2K ./_skills_search_other_too/bash-tests/test.sh
 -rw-r--r--    6.4K ./_skills_search_other_too/skill-builder/SKILL.md
@@ -60,4 +61,3 @@
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.js
 -rw-r--r--    979B ./_bash/hardlink/ABOUT.md
 -rw-r--r--    954B ./README.md
--rw-r--r--    225B ./_skills_search_other_too/securenv-xx/SKILL.md
