@@ -212,15 +212,16 @@
     }
 
     &:is(h2) {
-      font-size: 14px;
-      margin-bottom: 5px;
+      font-size: 16px;
+      margin-top: 24px;
+      margin-bottom: 8px;
       font-weight: 500;
       color: #202124d4;
     }
 
     &:is(p) {
       font-size: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 16px;
       font-weight: 400;
       margin-top: 0;
       line-height: 18px;

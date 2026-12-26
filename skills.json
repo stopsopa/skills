@@ -11,18 +11,13 @@
     "npx skills add stopsopa/skills -s github-actions-fix -a claude-code universal -y",
     "npx skills add stopsopa/skills -s hardlink -a claude-code universal -y",
     "npx skills add stopsopa/skills -s prettier -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s securenv-xx -a claude-code universal -y",
     "npx skills add stopsopa/skills -s skill-builder -a claude-code universal -y",
     "npx skills add stopsopa/skills -s skill-update -a claude-code universal -y",
     "npx skills add stopsopa/skills -s stopsopa_icons -a claude-code universal -y",
     "npx skills add stopsopa/skills -s textarea-resize -a claude-code universal -y"
   ],
   "skills": [
-    {
-      "name": "commithelp",
-      "dir": "_.agents/skills/commithelp",
-      "sourceDir": ".agents/skills/commithelp",
-      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/.agents/skills/commithelp"
-    },
     {
       "name": "hardlink",
       "dir": "_bash/hardlink",
@@ -76,6 +71,12 @@
       "dir": "_skills_search_other_too/prettier",
       "sourceDir": "skills_search_other_too/prettier",
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/prettier"
+    },
+    {
+      "name": "securenv-xx",
+      "dir": "_skills_search_other_too/securenv-xx",
+      "sourceDir": "skills_search_other_too/securenv-xx",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/securenv-xx"
     },
     {
       "name": "skill-builder",
