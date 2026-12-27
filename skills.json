@@ -9,6 +9,7 @@
     "npx skills add stopsopa/skills -s context-logger -a claude-code universal -y",
     "npx skills add stopsopa/skills -s docker-coding-style -a claude-code universal -y",
     "npx skills add stopsopa/skills -s github-actions-fix -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s github-actions-self-hosted-runner -a claude-code universal -y",
     "npx skills add stopsopa/skills -s hardlink -a claude-code universal -y",
     "npx skills add stopsopa/skills -s prettier -a claude-code universal -y",
     "npx skills add stopsopa/skills -s securenv-xx -a claude-code universal -y",
@@ -65,6 +66,12 @@
       "dir": "_skills_search_other_too/github-actions-fix",
       "sourceDir": "skills_search_other_too/github-actions-fix",
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/github-actions-fix"
+    },
+    {
+      "name": "github-actions-self-hosted-runner",
+      "dir": "_skills_search_other_too/github-actions-self-hosted-runner",
+      "sourceDir": "skills_search_other_too/github-actions-self-hosted-runner",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/github-actions-self-hosted-runner"
     },
     {
       "name": "prettier",
