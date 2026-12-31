@@ -20,14 +20,14 @@
 -rw-r--r--    8.8K ./_skills_search_other_too/securenv-xx/SKILL.md
 -rw-r--r--    6.4K ./_skills_search_other_too/skill-builder/SKILL.md
 -rw-r--r--    1.4K ./_skills_search_other_too/skill-update/SKILL.md
--rw-r--r--    8.8K ./_skills_search_other_too/stopsopa_icons/SKILL.md
+-rw-r--r--    9.1K ./_skills_search_other_too/stopsopa_icons/SKILL.md
 -rw-r--r--   21.2K ./_skills_search_other_too/stopsopa_icons/index.html
 -rw-r--r--    4.8K ./_skills_search_other_too/textarea-resize/SKILL.md
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.js
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.ts
 -rw-r--r--    6.4K ./_skills_search_other_too/textarea-resize/textareaResize.js
 -rw-r--r--   11.2K ./_skills_search_other_too/textarea-resize/textareaResize.ts
--rw-r--r--   33.9K ./gcp-css.css
+-rw-r--r--   39.1K ./gcp-css.css
 -rw-r--r--   14.4K ./index.html
 -rw-r--r--    5.4K ./skills.json
 
@@ -36,14 +36,14 @@
 -rw-r--r--   72.6K ./_bash/hardlink/hardlink.sh
 -rw-r--r--   62.9K ./_bash/hardlink/hardlink.ts
 -rw-r--r--   40.5K ./_bash/hardlink/hardlink.js
--rw-r--r--   33.9K ./gcp-css.css
+-rw-r--r--   39.1K ./gcp-css.css
 -rw-r--r--   21.2K ./_skills_search_other_too/stopsopa_icons/index.html
 -rw-r--r--   14.4K ./index.html
 -rw-r--r--   12.9K ./_bash/hardlink/SKILL.md
 -rw-r--r--   11.5K ./_skills_search_other_too/context-logger/SKILL.md
 -rw-r--r--   11.2K ./_skills_search_other_too/textarea-resize/textareaResize.ts
+-rw-r--r--    9.1K ./_skills_search_other_too/stopsopa_icons/SKILL.md
 -rw-r--r--    8.8K ./_skills_search_other_too/bash-tests/SKILL.md
--rw-r--r--    8.8K ./_skills_search_other_too/stopsopa_icons/SKILL.md
 -rw-r--r--    8.8K ./_skills_search_other_too/securenv-xx/SKILL.md
 -rw-r--r--    8.5K ./_skills_search_other_too/github-actions-self-hosted-runner/SKILL.md
 -rw-r--r--    7.2K ./_skills_search_other_too/bash-tests/test.sh
