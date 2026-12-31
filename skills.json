@@ -11,6 +11,8 @@
     "npx skills add stopsopa/skills -s github-actions-fix -a claude-code universal -y",
     "npx skills add stopsopa/skills -s github-actions-self-hosted-runner -a claude-code universal -y",
     "npx skills add stopsopa/skills -s hardlink -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s key-span-tooltip-react -a claude-code universal -y",
+    "npx skills add stopsopa/skills -s key-span-tooltip-vanilla -a claude-code universal -y",
     "npx skills add stopsopa/skills -s prettier -a claude-code universal -y",
     "npx skills add stopsopa/skills -s securenv-xx -a claude-code universal -y",
     "npx skills add stopsopa/skills -s skill-builder -a claude-code universal -y",
@@ -72,6 +74,18 @@
       "dir": "_skills_search_other_too/github-actions-self-hosted-runner",
       "sourceDir": "skills_search_other_too/github-actions-self-hosted-runner",
       "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/github-actions-self-hosted-runner"
+    },
+    {
+      "name": "key-span-tooltip-react",
+      "dir": "_skills_search_other_too/key-span-tooltip-react",
+      "sourceDir": "skills_search_other_too/key-span-tooltip-react",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/key-span-tooltip-react"
+    },
+    {
+      "name": "key-span-tooltip-vanilla",
+      "dir": "_skills_search_other_too/key-span-tooltip-vanilla",
+      "sourceDir": "skills_search_other_too/key-span-tooltip-vanilla",
+      "sourceLink": "https://github.com/stopsopa/stopsopa.github.io/tree/master/skills_search_other_too/key-span-tooltip-vanilla"
     },
     {
       "name": "prettier",
