@@ -29,7 +29,7 @@
 -rw-r--r--    1.0K ./_skills_search_other_too/textarea-resize/addCss.ts
 -rw-r--r--    6.4K ./_skills_search_other_too/textarea-resize/textareaResize.js
 -rw-r--r--   11.2K ./_skills_search_other_too/textarea-resize/textareaResize.ts
--rw-r--r--   39.1K ./gcp-css.css
+-rw-r--r--   40.5K ./gcp-css.css
 -rw-r--r--   14.5K ./index.html
 -rw-r--r--    6.2K ./skills.json
 
@@ -38,7 +38,7 @@
 -rw-r--r--   72.6K ./_bash/hardlink/hardlink.sh
 -rw-r--r--   62.9K ./_bash/hardlink/hardlink.ts
 -rw-r--r--   40.5K ./_bash/hardlink/hardlink.js
--rw-r--r--   39.1K ./gcp-css.css
+-rw-r--r--   40.5K ./gcp-css.css
 -rw-r--r--   21.2K ./_skills_search_other_too/stopsopa_icons/index.html
 -rw-r--r--   14.5K ./index.html
 -rw-r--r--   12.9K ./_bash/hardlink/SKILL.md
